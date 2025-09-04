@@ -1,39 +1,83 @@
 import numpy as np
+import math
 
-def rot_x(theta):
-    return np.array([
+def rotar_x(x, y, z, angulo):
+    """
+    Aplica una rotación alrededor del eje X.
+
+    Parámetros:
+        x (float): componente en X del vector
+        y (float): componente en Y del vector
+        z (float): componente en Z del vector
+        angulo (float): ángulo de rotación en grados
+
+    Retorna:
+        np.ndarray: vector rotado respecto al eje X
+    """
+    rad = math.radians(angulo)
+    matriz = np.array([
         [1, 0, 0],
-        [0, np.cos(theta), -np.sin(theta)],
-        [0, np.sin(theta), np.cos(theta)]
+        [0, math.cos(rad), -math.sin(rad)],
+        [0, math.sin(rad), math.cos(rad)]
     ])
+    return matriz @ np.array([x, y, z])
 
-def rot_y(theta):
-    return np.array([
-        [np.cos(theta), 0, np.sin(theta)],
+
+def rotar_y(x, y, z, angulo):
+    """
+    Aplica una rotación alrededor del eje Y.
+    """
+    rad = math.radians(angulo)
+    matriz = np.array([
+        [math.cos(rad), 0, math.sin(rad)],
         [0, 1, 0],
-        [-np.sin(theta), 0, np.cos(theta)]
+        [-math.sin(rad), 0, math.cos(rad)]
     ])
+    return matriz @ np.array([x, y, z])
 
-def rot_z(theta):
-    return np.array([
-        [np.cos(theta), -np.sin(theta), 0],
-        [np.sin(theta), np.cos(theta), 0],
+
+def rotar_z(x, y, z, angulo):
+    """
+    Aplica una rotación alrededor del eje Z.
+    """
+    rad = math.radians(angulo)
+    matriz = np.array([
+        [math.cos(rad), -math.sin(rad), 0],
+        [math.sin(rad), math.cos(rad), 0],
         [0, 0, 1]
     ])
+    return matriz @ np.array([x, y, z])
 
-# Vector inicial
-v = np.array([1, 0, 0])
 
-# Ángulo en radianes
-theta = np.radians(90)
+def rotar_vector(x, y, z, angulo, eje):
+    """
+    Determina el eje de rotación y aplica la transformación.
 
-# ROTACIONES
-v_rx = rot_x(theta) @ v
-v_ry = rot_y(theta) @ v
-v_rz = rot_z(theta) @ v
+    Parámetros:
+        x, y, z (float): componentes del vector original
+        angulo (float): ángulo en grados
+        eje (str): 'X', 'Y' o 'Z' indicando el eje de rotación
 
-print("Vector original:", v)
-print("Rotado sobre X:", v_rx)
-print("Rotado sobre Y:", v_ry)
-print("Rotado sobre Z:", v_rz)
+    Retorna:
+        np.ndarray: vector rotado
+    """
+    eje = eje.upper()
+    if eje == "X":
+        return rotar_x(x, y, z, angulo)
+    elif eje == "Y":
+        return rotar_y(x, y, z, angulo)
+    elif eje == "Z":
+        return rotar_z(x, y, z, angulo)
+    else:
+        raise ValueError("El eje debe ser 'X', 'Y' o 'Z'.")
+
+
+if __name__ == "__main__":
+    coords = input("Ingrese las 3 coordenadas del vector separadas por espacio: ")
+    angulo = float(input("Ingrese el ángulo de rotación (en grados): "))
+    eje = input("Ingrese el eje de rotación (X, Y o Z): ")
+
+    x, y, z = map(float, coords.split())
+    print("Vector resultante:", rotar_vector(x, y, z, angulo, eje))
+
 
